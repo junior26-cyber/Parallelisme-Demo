@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParallelX - Demo Performance</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-glow"></div>
+    
+    <nav>
+        <div class="logo">PARALLEL<span>X</span></div>
+        <div class="status">
+            <span class="pulse"></span> SYSTEM ACTIVE
+        </div>
+    </nav>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1 class="glitch" data-text="PUISSANCE MULTI-CŒURS">PUISSANCE MULTI-CŒURS</h1>
+                <p>Découvrez comment le parallélisme transforme le traitement séquentiel en une symphonie de calcul distribué.</p>
+                <div class="cpu-container" id="cpu-visualizer">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+        </section>
+
+        <section id="stats-grid">
+            <div class="stat-card glass" id="card-seq">
+                <h3>Séquentiel</h3>
+                <div class="value" id="val-seq">--.---</div>
+                <div class="unit">secondes</div>
+                <div class="bar-container"><div class="bar" id="bar-seq"></div></div>
+            </div>
+            <div class="stat-card glass highlight" id="card-par">
+                <h3>Parallèle</h3>
+                <div class="value" id="val-par">--.---</div>
+                <div class="unit">secondes</div>
+                <div class="bar-container"><div class="bar" id="bar-par"></div></div>
+            </div>
+            <div class="stat-card glass" id="card-speed">
+                <h3>Speedup</h3>
+                <div class="value" id="val-speed">x-.-</div>
+                <div class="unit">gain de vitesse</div>
+                <div class="efficiency" id="val-eff">Efficacité: --%</div>
+            </div>
+        </section>
+
+        <section id="explanation" class="glass">
+            <h2>Qu'est-ce que le Parallélisme ?</h2>
+            <div class="expl-grid">
+                <div class="text">
+                    <p>Le parallélisme consiste à diviser une tâche complexe en sous-tâches plus petites exécutées simultanément sur plusieurs cœurs de processeur (CPU).</p>
+                    <ul>
+                        <li><strong>Séquentiel :</strong> Une seule file d'attente, un seul processeur travaille.</li>
+                        <li><strong>Parallèle :</strong> Répartition de la charge, tous les cœurs travaillent ensemble.</li>
+                    </ul>
+                </div>
+                <div class="diagram">
+                    <div class="diag-node">Task</div>
+                    <div class="arrows">↓↓↓</div>
+                    <div class="diag-row">
+                        <div class="node mini">Core 1</div>
+                        <div class="node mini">Core 2</div>
+                        <div class="node mini">Core N</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="code-preview">
+            <div class="code-header">
+                <button class="tab-btn active" onclick="showCode('seq')">Sequential.py</button>
+                <button class="tab-btn" onclick="showCode('par')">Parallel.py</button>
+            </div>
+            <div class="code-body glass">
+                <pre id="code-seq"><code>import multiprocessing
+
+def is_prime(n):
+    if n < 2: return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0: return False
+    return True
+
+# Séquentiel : Une boucle for classique
+primes = [is_prime(n) for n in range(limit)]</code></pre>
+                <pre id="code-par" style="display:none"><code>import multiprocessing
+
+def is_prime(n):
+    # Même fonction de calcul
+    ...
+
+# Parallèle : Utilisation d'un Pool de processus
+with multiprocessing.Pool() as pool:
+    primes = pool.map(is_prime, range(limit))</code></pre>
+            </div>
+        </section>
+
+        <section id="timeline-sec">
+            <h2>Timeline d'Exécution</h2>
+            <div class="timeline-container glass">
+                <div class="timeline-label">Séquentiel</div>
+                <div class="timeline-track">
+                    <div class="chunk seq-chunk"></div>
+                </div>
+                <div class="timeline-label">Parallèle</div>
+                <div class="timeline-track" id="parallel-tracks">
+                    <!-- Généré par JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Parallelisme Demo Project - Propulsé par Python Multiprocessing</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

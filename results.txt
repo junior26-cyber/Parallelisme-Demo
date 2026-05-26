@@ -1,0 +1,9 @@
+{
+    "limit": 2000000,
+    "cores": 2,
+    "sequential_time": 36.6079,
+    "parallel_time": 26.8363,
+    "speedup": 1.36,
+    "efficiency": 68.21,
+    "timestamp": "true"
+}
